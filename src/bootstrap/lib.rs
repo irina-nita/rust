@@ -26,7 +26,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::str;
 
-use build_helper::ci::{gha, CiEnv};
+use build_helper::ci::{CiEnv, gha};
 use build_helper::detail_exit_macro;
 use channel::GitInfo;
 use config::{DryRun, Target};
@@ -89,7 +89,7 @@ mod job {
 }
 
 pub use crate::builder::PathSet;
-use crate::cache::{Interned, INTERNER};
+use crate::cache::{INTERNER, Interned};
 pub use crate::config::Config;
 pub use crate::flags::Subcommand;
 use termcolor::{ColorChoice, StandardStream, WriteColor};
@@ -495,7 +495,12 @@ impl Build {
 
             // Make sure we update these before gathering metadata so we don't get an error about missing
             // Cargo.toml files.
-            let rust_submodules = ["src/tools/cargo", "library/backtrace", "library/stdarch"];
+            let rust_submodules = [
+                "src/tools/cargo",
+                "library/backtrace",
+                "library/stdarch",
+                "library/compiler-builtins",
+            ];
             for s in rust_submodules {
                 build.update_submodule(Path::new(s));
             }
